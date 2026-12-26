@@ -1,0 +1,32 @@
+# Simple Personal Firewall Rules
+# Format: ACTION DIRECTION PROTOCOL IP PORT DOMAIN NOTE
+# - Use ANY to match any IP, port, or protocol
+# - Use * at the end of an IP to match a prefix (like 203.0.113.*)
+# - Use - for DOMAIN when you do not want to filter by domain name
+# Rules are checked from top to bottom. The first rule that matches wins.
+
+DEFAULT DROP
+
+# Always allow loopback (your own computer talking to itself)
+ALLOW IN  ANY  127.0.0.1      ANY  -  allow loopback in
+ALLOW OUT ANY  127.0.0.1      ANY  -  allow loopback out
+
+# Block known suspicious IP range (example documentation IP)
+DROP  IN  ANY  203.0.113.*    ANY  -  block suspicious subnet
+
+# Block bad / tracker domains found in DNS or HTTP
+DROP  OUT ANY  ANY            ANY  tracker.badsite  block tracker domain
+
+# Block commonly attacked inbound ports
+DROP  IN  TCP  ANY            23   -  block telnet
+DROP  IN  TCP  ANY            445  -  block SMB
+
+# Allow inbound SSH (rate limited to 3 tries per IP in firewall.cpp)
+ALLOW IN  TCP  ANY            22   -  allow SSH (rate limited)
+
+# Allow normal outbound internet traffic
+ALLOW OUT UDP  ANY            53   -  allow DNS
+ALLOW OUT TCP  ANY            53   -  allow DNS over TCP
+ALLOW OUT TCP  ANY            80   -  allow HTTP
+ALLOW OUT TCP  ANY            443  -  allow HTTPS
+ALLOW OUT ICMP ANY            ANY  -  allow outbound ping
