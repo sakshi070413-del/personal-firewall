@@ -2,6 +2,8 @@
 
 A simple personal firewall project written in C++ to practice **network security**, **packet filtering**, and **protocol analysis**.
 
+![Personal Firewall demo output](screenshot.png)
+
 ## What it does
 - Reads raw Ethernet + IPv4 packet bytes and parses **TCP**, **UDP**, and **ICMP** headers
 - Checks IPv4 header checksums and drops broken/truncated packets
