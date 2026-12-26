@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+firewall
+test_firewall
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.o
+*.a
+*.so
+
+# Generated captures and logs
+*.pcap
+*.jsonl
+*.log
+*.tmp
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+*~
